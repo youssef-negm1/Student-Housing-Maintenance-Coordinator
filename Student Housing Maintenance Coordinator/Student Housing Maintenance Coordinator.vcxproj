@@ -125,6 +125,15 @@
   <ItemGroup>
     <ClCompile Include="Student Housing Maintenance Coordinator.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="BST.h" />
+    <ClInclude Include="Coordinator.h" />
+    <ClInclude Include="Utils.h" />
+    <ClInclude Include="Queue.h" />
+    <ClInclude Include="RoomList.h" />
+    <ClInclude Include="Models.h" />
+    <ClInclude Include="Stack.h" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
