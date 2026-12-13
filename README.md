@@ -40,7 +40,8 @@ Room ranking (menu option 11) copies all rooms into a dynamic array and sorts it
 10. Display All Requests *(inorder + preorder)*
 11. Rank Rooms by Active Problems *(insertion sort)*
 12. Inspect System Status
-13. Exit
+13. Load Data
+0. Exit
 
 ---
 
