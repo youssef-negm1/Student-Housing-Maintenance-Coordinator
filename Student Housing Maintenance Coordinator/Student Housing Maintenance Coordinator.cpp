@@ -594,7 +594,7 @@ private:
     RequestBST requestIndex;  // BST for fast request lookup by ID
     Stack completedStack;     // LIFO stack for undo history
     int nextReqID = 0;        //counter for the request ID
-
+    bool sampleDataLoaded = false;  // to add data simpale
 public:
     // Register a new dorm room if it does not already exist
     void addRoom(int roomNum, const string& building) {
@@ -790,6 +790,51 @@ public:
         if (!completedStack.isEmpty()) {
             cout << "\nLast completed: " << completedStack.topVal();
         }
+    }
+
+    // Load sample rooms and maintenance requests once
+    void loadSampleData() {
+        if (sampleDataLoaded) {
+            cout << "Sample data is already loaded.\n";
+            return;
+        }
+
+        if (rooms.getSize() > 0 || nextReqID != 0) {
+            cout << "Load sample data before adding rooms or requests.\n";
+            return;
+        }
+
+        nextReqID = 999;
+
+        addRoom(101, "Building A");
+        addRoom(102, "Building A");
+        addRoom(103, "Building A");
+        addRoom(104, "Building A");
+        addRoom(105, "Building A");
+        addRoom(106, "Building B");
+        addRoom(107, "Building B");
+        addRoom(108, "Building B");
+        addRoom(109, "Building B");
+        addRoom(110, "Building B");
+
+        submitRequest(101, "Broken light");
+        submitRequest(102, "Leaking tap");
+        submitRequest(103, "Broken door handle");
+        submitRequest(104, "Window does not close");
+        submitRequest(105, "Damaged desk");
+        submitRequest(106, "Power Supply needs repair");
+        submitRequest(107, "Water heater is not working");
+        submitRequest(108, "Ceiling paint is peeling");
+        submitRequest(109, "Drawer is stuck");
+        submitRequest(110, "Bathroom pipe is leaking");
+        submitRequest(101, "Room light is flickering");
+        submitRequest(102, "Broken chair");
+        submitRequest(103, "Door lock is stuck");
+        submitRequest(104, "Sink is blocked");
+        submitRequest(105, "Wall needs repair");
+
+        sampleDataLoaded = true;
+        cout << "Sample data loaded.\n";
     }
 };
 
