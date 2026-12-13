@@ -332,6 +332,41 @@ public:
         }
     }
 
+    // Remove a specific request ID from the pending queue
+    bool removeByID(int reqID) {
+        node* current = front;
+        node* previous = nullptr;
+
+        while (current != nullptr) {
+            if (current->data == reqID) {
+                if (previous == nullptr) {
+                    front = current->next;
+                }
+                else {
+                    previous->next = current->next;
+                }
+
+                if (current == rear) {
+                    rear = previous;
+                }
+
+                delete current;
+                count--;
+
+                if (front == nullptr) {
+                    rear = nullptr;
+                }
+
+                return true;
+            }
+
+            previous = current;
+            current = current->next;
+        }
+
+        return false;
+    }
+
     // Destructor: free all remaining nodes in the queue to prevent memory leaks
     ~queue() {
         while (!isEmpty()) {
