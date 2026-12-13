@@ -721,19 +721,34 @@ public:
     }
 
     // Delete a request from the BST and update room fault count if it was pending
+    // Delete a pending request from the queue and the BST
     void deleteRequest(int reqID) {
         MaintenanceRequest* req = requestIndex.search(reqID);
+
         if (req == nullptr) {
             cout << "Request " << reqID << " not found.\n";
             return;
         }
-        if (req->status == "Pending") {
-            DormRoom* room = rooms.findRoom(req->roomNumber);
-            if (room != nullptr && room->openRequests > 0) {
-                room->openRequests--;
-            }
+
+        if (req->status != "Pending") {
+            cout << "Only pending requests can be deleted.\n";
+            return;
         }
+
+        if (!pendingQueue.removeByID(reqID)) {
+            cout << "Request " << reqID
+                << " was not found in the pending queue.\n";
+            return;
+        }
+
+        DormRoom* room = rooms.findRoom(req->roomNumber);
+
+        if (room != nullptr && room->openRequests > 0) {
+            room->openRequests--;
+        }
+
         requestIndex.remove(reqID);
+
         cout << "Request " << reqID << " removed successfully.\n";
     }
 
