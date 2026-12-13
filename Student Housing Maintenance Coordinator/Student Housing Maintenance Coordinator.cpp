@@ -5,19 +5,19 @@ using namespace std;
 struct DormRoom {
     int roomNumber = 0; //room number
     string building; //bulding name
-    int openRequests;//number of active (uncompleted) maintenance requests for the room
+    int openRequests=0;//number of active (uncompleted) maintenance requests for the room
     DormRoom* next = NULL;      // points to the next room
 };
 
 struct MaintenanceRequest {
-    int requestID; //unique key for BST lookup/sorting and queue/stack tracking 
-    int roomNumber; //link the request back to DormRoom in the linked list
+    int requestID=0; //unique key for BST lookup/sorting and queue/stack tracking 
+    int roomNumber=0; //link the request back to DormRoom in the linked list
     string issueDescription; //the problem
     string status; //completed or Pending 
 };
 class Stack {
 private:      
-    int stack[100];
+    int stack[100] = {};
     int n = 100;
     int top = -1;
 public:
