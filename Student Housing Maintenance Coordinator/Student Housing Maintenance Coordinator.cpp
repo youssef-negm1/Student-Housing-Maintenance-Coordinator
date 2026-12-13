@@ -869,6 +869,7 @@ int main() {
         cout << "10. Display All Requests\n";
         cout << "11. Rank Rooms by Active Problems\n";
         cout << "12. Inspect System Status\n";
+        cout << "13. Load Sample Data\n";
         cout << "0. Exit\n";
         cout << "ENTER YOUR CHOICE.\n";
         if (!(cin >> choice)) {
@@ -944,9 +945,12 @@ int main() {
             coordinator.inspectSystemStatus();
             cout << "\n";
             break;
+        case 13:
+            coordinator.loadSampleData();
+            break;
             
         default:
-            cout << "Invalid Choice Please enter a number from 0 to 12.\n";
+            cout << "Invalid Choice Please enter a number from 0 to 13.\n";
             continue;
         }
         int nextAction;
