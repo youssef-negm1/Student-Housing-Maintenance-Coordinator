@@ -875,7 +875,7 @@ int main() {
         if (!(cin >> choice)) {
             cin.clear();
             clearInput();
-            cout << "Invalid Input Please Enter a Number From 0 to 12.\n";
+            cout << "Invalid Input Please Enter a Number From 0 to 13.\n";
             continue;
         }
         if (choice == 0) {
@@ -887,7 +887,7 @@ int main() {
         switch (choice) {
         case 1:
             roomNum = readInt("Enter Room Number: ");
-            cout << "Enter Bulding Name: ";
+            cout << "Enter Building Name: ";
             getline(cin >> ws, building);
             coordinator.addRoom(roomNum, building);
             break;
